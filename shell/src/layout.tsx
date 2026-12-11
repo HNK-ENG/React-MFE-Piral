@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ComponentsState, ErrorComponentsState, Menu, Notifications, SwitchErrorInfo, MenuItemProps } from 'piral';
 
-const MenuItem: React.FC<MenuItemProps> = ({ children }) => <li className="nav-item">{children}</li>;
+const MenuItem: React.FC<MenuItemProps> = ({ children }) => <li className="list-none">{children}</li>;
 
 type NavItem = {
   readonly to: string
@@ -14,12 +14,19 @@ const NAV: readonly NavItem[] = [
   { to: '/30724/user', label: 'user' },
 ]
 
+const toastAccent: Record<string, string> = {
+  success: 'border-success',
+  error: 'border-error',
+  info: 'border-info',
+  warning: 'border-warning',
+};
+
 export const errors: Partial<ErrorComponentsState> = {
   not_found: () => (
     <div>
-      <p className="error">Could not find the requested page. Are you sure it exists?</p>
+      <p className="font-bold text-error">Could not find the requested page. Are you sure it exists?</p>
       <p>
-        Go back <Link to="/">to the dashboard</Link>.
+        Go back <Link className="text-brand hover:underline" to="/">to the dashboard</Link>.
       </p>
     </div>
   ),
@@ -34,30 +41,34 @@ export const layout: Partial<ComponentsState> = {
   ),
   DashboardContainer: ({ children }) => (
     <div>
-      <div className="tiles">
+      <div className="mt-4 grid grid-cols-[repeat(auto-fit,70px)] auto-rows-[70px] gap-[10px]">
         {children}
       </div>
     </div>
   ),
-  DashboardTile: ({ columns, rows, children }) => <div className={`tile cols-${columns} rows-${rows}`}>{children}</div>,
   Layout: ({ children }) => (
     <div>
       <Notifications />
       <Menu type="general" />
-      <div className="container">{children}</div>
+      <div className="mx-auto max-w-6xl px-4">{children}</div>
     </div>
   ),
   MenuContainer: ({ children }) => {
     return (
-      <header>
-        <nav className="navbar navbar-light navbar-expand-sm navbar-toggleable-sm ng-white border-bottom box-shadow mb-3">
-          <div className="container">
-            <Link className="navbar-brand" to="/">
+      <header className="mb-4 border-b border-line bg-surface shadow-header">
+        <nav>
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
+            <Link className="text-xl font-semibold" to="/">
               KF Prototype
             </Link>
-            <div className="collapse navbar-collapse d-sm-inline-flex flex-sm-row-reverse show">
+            <div className="flex flex-wrap items-center gap-4">
               {NAV.map(({ to, label }) => (
-                <NavLink key={to} to={to}>
+                <NavLink
+                  key={to}
+                  to={to}
+                  className="text-content-muted hover:text-brand"
+                  activeClassName="font-semibold text-brand!"
+                >
                   {label}
                 </NavLink>
               ))}
@@ -69,14 +80,21 @@ export const layout: Partial<ComponentsState> = {
     );
   },
   MenuItem,
-  NotificationsHost: ({ children }) => <div className="notifications">{children}</div>,
+  NotificationsHost: ({ children }) => <div className="fixed right-8 bottom-8 flex flex-col items-end gap-4">{children}</div>,
   NotificationsToast: ({ options, onClose, children }) => (
-    <div className={`notification-toast ${options.type}`}>
-      <div className="notification-toast-details">
-        {options.title && <div className="notification-toast-title">{options.title}</div>}
-        <div className="notification-toast-description">{children}</div>
+    <div className={`flex max-w-[500px] items-center border-t-2 bg-surface p-3 text-left shadow-toast ${toastAccent[options.type ?? 'info'] ?? 'border-info'}`}>
+      <div className="flex-1">
+        {options.title && <div className="mb-2 font-bold">{options.title}</div>}
+        <div className="text-sm text-content-muted">{children}</div>
       </div>
-      <div className="notification-toast-close" onClick={onClose} />
+      <button
+        type="button"
+        aria-label="Close notification"
+        className="ml-5 cursor-pointer text-xl leading-none text-content-muted hover:text-content"
+        onClick={onClose}
+      >
+        &times;
+      </button>
     </div>
   ),
 };

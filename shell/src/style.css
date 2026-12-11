@@ -1,0 +1,35 @@
+/* Layer order: later layers win over earlier ones. */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+
+@theme {
+  --color-brand: #1d4ed8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f9fa;
+  --color-content: #212529;
+  --color-content-muted: #6b7280;
+  --color-line: #dee2e6;
+
+  --color-success: #2bde3f;
+  --color-error: #e7431a;
+  --color-info: #1d72f3;
+  --color-warning: #ffc007;
+
+  --shadow-header: 0 0.25rem 0.75rem rgb(0 0 0 / 0.05);
+  --shadow-toast: 1px 7px 14px -5px rgb(0 0 0 / 0.2);
+}
+
+/* Our own element defaults, on top of preflight. */
+@layer base {
+  body {
+    @apply bg-surface text-content;
+  }
+
+  h1 {
+    @apply mb-2 text-4xl font-medium;
+  }
+}
