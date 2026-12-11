@@ -51,3 +51,4 @@ declare module '*.gif' {
   export default link;
 }
 declare module '*.codegen';
+declare module '*.css';

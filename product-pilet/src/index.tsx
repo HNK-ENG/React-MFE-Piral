@@ -1,10 +1,12 @@
 import type { PiletApi } from 'shell';
-import Page from './Page';
+import './style.css';
+import LandingPage from './pages/LandingPage';
+import FavPage from './pages/FavPage';
+import ProductPage from './pages/ProductPage';
 
 
 export function setup(app: PiletApi) {
-  app.registerPage('/', Page);
-
-
-  
+  app.registerPage('/', LandingPage);
+  app.registerPage('/30722/favorite', FavPage)
+  app.registerPage('/30722/csc', ProductPage)
 }
