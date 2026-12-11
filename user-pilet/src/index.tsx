@@ -9,4 +9,7 @@ export function setup(app: PiletApi) {
   app.registerPage('/30724/login', LoginPage)
   app.registerPage('/30724/register', RegisterPage)
 
+  app.registerExtension('user-login', LoginPage)
+  app.registerExtension('user-register', RegisterPage)
+
 }

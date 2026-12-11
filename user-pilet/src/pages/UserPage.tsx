@@ -8,8 +8,8 @@ export default function UserPage() {
         This is the user page from user-mfe
       </h2>
       <nav className="mt-4 flex flex-col items-start gap-2">
-        <Link className="underline hover:no-underline" to="/30724/login">→ /30724/login</Link>
-        <Link className="underline hover:no-underline" to="/30724/register">→ /30724/register</Link>
+        <Link className="underline hover:no-underline" to="/30724/login">→ login</Link>
+        <Link className="underline hover:no-underline" to="/30724/register">→ register</Link>
       </nav>
     </section>
   );
