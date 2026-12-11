@@ -1,0 +1,15 @@
+{
+  "name": "kf-prototype",
+  "private": true,
+  "scripts": {
+    "start": "concurrently -k -n shell,product,user,cart -c magenta,blue,yellow,green npm:start:shell npm:start:product npm:start:user npm:start:cart",
+    "start:shell": "npm start --prefix shell -- --strict-port",
+    "start:product": "wait-on http-get://localhost:1234 && npm start --prefix product-pilet -- --port 1235",
+    "start:user": "wait-on http-get://localhost:1234 && npm start --prefix user-pilet -- --port 1236",
+    "start:cart": "wait-on http-get://localhost:1234 && npm start --prefix cart-pilet -- --port 1237"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "wait-on": "^9.5.1"
+  }
+}

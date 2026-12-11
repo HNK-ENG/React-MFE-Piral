@@ -1,0 +1,29 @@
+/* Layer order: later layers win over earlier ones. */
+@layer theme, base, components, utilities;
+
+/* No preflight or element defaults here: the shell already applies them to the whole page. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* This pilet's own colour: gives bg-cart, text-cart, border-cart. The name must be unique across pilets. */
+@theme {
+  --color-cart: #15803d;
+}
+
+/* Keep these values in sync with shell/src/style.css. */
+@theme {
+  --color-brand: #1d4ed8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f9fa;
+  --color-content: #212529;
+  --color-content-muted: #6b7280;
+  --color-line: #dee2e6;
+
+  --color-success: #2bde3f;
+  --color-error: #e7431a;
+  --color-info: #1d72f3;
+  --color-warning: #ffc007;
+
+  --shadow-header: 0 0.25rem 0.75rem rgb(0 0 0 / 0.05);
+  --shadow-toast: 1px 7px 14px -5px rgb(0 0 0 / 0.2);
+}

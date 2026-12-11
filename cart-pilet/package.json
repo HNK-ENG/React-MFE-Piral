@@ -1,0 +1,44 @@
+{
+  "name": "cart-pilet",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [
+    "pilet"
+  ],
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "latest",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@types/react-router": "^5.1.20",
+    "@types/react-router-dom": "^5.3.3",
+    "piral-cli": "1.13.0",
+    "piral-cli-vite": "latest",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router": "5.3.4",
+    "react-router-dom": "5.3.4",
+    "shell": "file:../shell/dist/emulator/shell-1.0.0.tgz",
+    "tailwindcss": "^4.3.5",
+    "tslib": "2.9.1",
+    "typescript": "latest"
+  },
+  "scripts": {
+    "start": "pilet debug",
+    "build": "pilet build",
+    "upgrade": "pilet upgrade",
+    "postinstall": "pilet declaration"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "importmap": {
+    "inherit": [
+      "shell"
+    ],
+    "imports": {}
+  },
+  "source": "src/index.tsx"
+}

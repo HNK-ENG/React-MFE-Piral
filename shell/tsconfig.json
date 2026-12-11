@@ -8,7 +8,8 @@
     "module": "esnext",
     "jsx": "react",
     "rootDir": ".",
-    "importHelpers": true
+    "importHelpers": true,
+    "types": ["node"]
   },
   "include": [
     "src"
