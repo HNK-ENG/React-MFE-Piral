@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ComponentsState, ErrorComponentsState, Menu, Notifications, SwitchErrorInfo, MenuItemProps } from 'piral';
+import { Footer } from './components/Footer';
 
 const MenuItem: React.FC<MenuItemProps> = ({ children }) => <li className="list-none">{children}</li>;
 
@@ -47,13 +48,14 @@ export const layout: Partial<ComponentsState> = {
     </div>
   ),
   Layout: ({ children }) => (
-    <div>
+    <div className="flex min-h-screen flex-col">
       <Notifications />
       <Menu type="general" />
-      <div className="mx-auto max-w-6xl px-4">{children}</div>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4">{children}</main>
+      <Footer />
     </div>
   ),
-  MenuContainer: ({ children }) => {
+  MenuContainer: () => {
     return (
       <header className="mb-4 border-b border-line bg-surface shadow-header">
         <nav>
@@ -72,7 +74,6 @@ export const layout: Partial<ComponentsState> = {
                   {label}
                 </NavLink>
               ))}
-              {children}
             </div>
           </div>
         </nav>
@@ -80,9 +81,15 @@ export const layout: Partial<ComponentsState> = {
     );
   },
   MenuItem,
-  NotificationsHost: ({ children }) => <div className="fixed right-8 bottom-8 flex flex-col items-end gap-4">{children}</div>,
+  NotificationsHost: ({ children }) => (
+    <div className="fixed right-8 bottom-8 flex flex-col items-end gap-4">
+      {children}
+    </div>
+  ),
   NotificationsToast: ({ options, onClose, children }) => (
-    <div className={`flex max-w-[500px] items-center border-t-2 bg-surface p-3 text-left shadow-toast ${toastAccent[options.type ?? 'info'] ?? 'border-info'}`}>
+    <div
+      className={`flex max-w-[500px] items-center border-t-2 bg-surface p-3 text-left shadow-toast ${toastAccent[options.type ?? "info"] ?? "border-info"}`}
+    >
       <div className="flex-1">
         {options.title && <div className="mb-2 font-bold">{options.title}</div>}
         <div className="text-sm text-content-muted">{children}</div>
