@@ -14,19 +14,20 @@
     "@types/react-router-dom": "^5.3.3",
     "piral-cli": "1.13.0",
     "piral-cli-vite": "latest",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-router": "5.3.4",
     "react-router-dom": "5.3.4",
     "shell": "file:../shell/dist/emulator/shell-1.0.0.tgz",
     "tailwindcss": "^4.3.5",
     "tslib": "2.9.1",
-    "typescript": "latest"
+    "typescript": "latest",
+    "vite": "^4.5.14"
   },
   "scripts": {
     "start": "pilet debug",
     "build": "pilet build",
-    "upgrade": "pilet upgrade",
+    "upgrade": "pilet upgrade ../shell/dist/emulator/shell-1.0.0.tgz",
     "postinstall": "pilet declaration"
   },
   "main": "dist/index.js",
@@ -40,5 +41,6 @@
     ],
     "imports": {}
   },
-  "source": "src/index.tsx"
+  "source": "src/index.tsx",
+  "dependencies": {}
 }
