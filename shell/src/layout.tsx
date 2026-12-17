@@ -1,6 +1,8 @@
 import * as React from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { ComponentsState, ErrorComponentsState, Menu, Notifications, SwitchErrorInfo, MenuItemProps } from 'piral';
+import { Link, NavLink } from 'react-router';
+import { ComponentsState, ErrorComponentsState, SwitchErrorInfo } from 'piral-core';
+import { Menu, MenuItemProps } from 'piral-menu';
+import { Notifications } from 'piral-notifications';
 import { Footer } from './components/Footer';
 
 const MenuItem: React.FC<MenuItemProps> = ({ children }) => <li className="list-none">{children}</li>;
@@ -40,13 +42,6 @@ export const layout: Partial<ComponentsState> = {
       <SwitchErrorInfo {...props} />
     </div>
   ),
-  DashboardContainer: ({ children }) => (
-    <div>
-      <div className="mt-4 grid grid-cols-[repeat(auto-fit,70px)] auto-rows-[70px] gap-[10px]">
-        {children}
-      </div>
-    </div>
-  ),
   Layout: ({ children }) => (
     <div className="flex min-h-screen flex-col">
       <Notifications />
@@ -68,8 +63,9 @@ export const layout: Partial<ComponentsState> = {
                 <NavLink
                   key={to}
                   to={to}
-                  className="text-content-muted hover:text-brand"
-                  activeClassName="font-semibold text-brand!"
+                  className={({ isActive }) =>
+                    isActive ? 'font-semibold text-brand' : 'text-content-muted hover:text-brand'
+                  }
                 >
                   {label}
                 </NavLink>
