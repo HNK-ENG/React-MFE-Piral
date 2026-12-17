@@ -6,7 +6,8 @@
     "start:shell": "npm start --prefix shell -- --strict-port",
     "start:product": "wait-on http-get://localhost:1234 && npm start --prefix product-pilet -- --port 1235",
     "start:user": "wait-on http-get://localhost:1234 && npm start --prefix user-pilet -- --port 1236",
-    "start:cart": "wait-on http-get://localhost:1234 && npm start --prefix cart-pilet -- --port 1237"
+    "start:cart": "wait-on http-get://localhost:1234 && npm start --prefix cart-pilet -- --port 1237",
+    "preview": "node scripts/preview-production.mjs"
   },
   "devDependencies": {
     "concurrently": "^10.1.0",
